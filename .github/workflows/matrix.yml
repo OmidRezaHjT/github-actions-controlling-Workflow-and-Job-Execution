@@ -6,8 +6,14 @@ jobs:
         continue-on-error: true
         strategy:
             matrix:
-                node-version: [16, 18]
+                node-version: [12, 16, 18]
                 os: [ubuntu-latest, windows-latest, macos-latest]
+                include: # will run this job with node 12 on ubuntu-latest only
+                    - node-version: 12
+                      os: ubuntu-latest
+                exclude: # will not run this job with node 16 on windows-latest
+                    - node-version: 16
+                      os: windows-latest  
         runs-on: ${{ matrix.os }}
         steps:
             - name: get code
